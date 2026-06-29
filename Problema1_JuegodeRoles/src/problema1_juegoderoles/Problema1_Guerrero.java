@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package problema1_juegoderoles;
 
 public class Problema1_Guerrero extends Problema1_Personaje {
@@ -9,9 +5,8 @@ public class Problema1_Guerrero extends Problema1_Personaje {
     
     @Override
     public void atacar(Problema1_Personaje enemigo) {
-        procesarEstados();
-        int dano = 30 + (arma != null ? arma.getModificador() : 0);
-        System.out.println("+ " + nombre + " ataca con su espada a " + enemigo.getNombre());
+        int dano = 30 + (inventario.getArma() != null ? inventario.getArma().getBonoDano() : 0);
+        System.out.printf("+️ %s ataca a %s\n", nombre, enemigo.getNombre());
         enemigo.defender(dano);
         subirNivel();
         procesarTurno();
@@ -19,22 +14,18 @@ public class Problema1_Guerrero extends Problema1_Personaje {
 
     @Override
     public void defender(int dano) {
-        int defensa = 10 + (armadura != null ? armadura.getModificador() : 0);
-        int danoReducido = dano - defensa;
-        if (danoReducido < 0) danoReducido = 0;
+        int defensa = 10 + (inventario.getArmadura() != null ? inventario.getArmadura().getBonoDefensa() : 0);
+        int danoReducido = Math.max(0, dano - defensa);
         vida -= danoReducido;
-        System.out.println("- " + nombre + " bloquea. Recibe " + danoReducido + " de daño. Vida: " + vida);
+        System.out.printf("- %s recibe %d de daño.\n", nombre, danoReducido);
     }
 
     @Override
     public void usarHabilidadEspecial(Problema1_Personaje enemigo) {
         if (energia >= 20 && cooldown == 0) {
-            energia -= 20;
-            cooldown = 3;
-            System.out.println("!!! " + nombre + " usa GOLPE DEMOLEDOR !!!");
+            energia -= 20; cooldown = 3;
+            System.out.printf("!!! %s usa GOLPE DEMOLEDOR !!!\n", nombre);
             enemigo.defender(50);
-        } else {
-            System.out.println("X " + nombre + " no tiene energía o la habilidad está en cooldown.");
         }
     }
 }
